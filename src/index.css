@@ -138,6 +138,16 @@ h2.display { font-size: clamp(2.2rem, 5.5vw, 4.1rem); }
   color: var(--ink);
 }
 .nav__cta { padding: 12px 22px; font-size: 0.74rem; }
+.nav__right { display: flex; align-items: center; gap: 16px; }
+.nav__lang { display: inline-flex; align-items: center; gap: 6px; font-size: 0.74rem; letter-spacing: 0.1em; }
+.nav__lang button {
+  background: none; border: none; cursor: pointer; padding: 4px 2px;
+  color: var(--dim); font-family: var(--sans); font-weight: 500; font-size: 0.74rem;
+  letter-spacing: 0.1em; transition: color 0.25s;
+}
+.nav__lang button:hover { color: var(--ink); }
+.nav__lang button.is-on { color: var(--gold-2); }
+.nav__lang-sep { color: var(--faint); }
 @media (max-width: 640px) { .nav__word { display: none; } }
 
 /* ---------- Scrub Hero ---------- */

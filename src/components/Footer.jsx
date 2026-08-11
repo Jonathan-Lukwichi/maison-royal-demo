@@ -1,6 +1,8 @@
-import { brand } from '../data/content'
+import { useContent } from '../lib/i18n'
 
 export default function Footer() {
+  const c = useContent()
+  const { brand, ui } = c
   return (
     <footer className="footer">
       <div className="container">
@@ -13,16 +15,16 @@ export default function Footer() {
             <p className="footer__tag">{brand.tagline}</p>
           </div>
           <nav className="footer__links" aria-label="Footer">
-            <a href="#product">The Regent</a>
-            <a href="#craft">The Detail</a>
-            <a href="#order">Order</a>
+            <a href="#product">{ui.footer.product}</a>
+            <a href="#craft">{ui.footer.detail}</a>
+            <a href="#order">{ui.footer.order}</a>
             <a href={brand.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
             <a href={`mailto:${brand.email}`}>{brand.email}</a>
           </nav>
         </div>
         <div className="footer__legal">
-          <span>© {2026} {brand.name}. Made to order.</span>
-          <span>Dressed to Reign.</span>
+          <span>© {2026} {brand.name}. {ui.madeToOrder}.</span>
+          <span>{brand.tagline}</span>
         </div>
       </div>
     </footer>

@@ -1,17 +1,17 @@
 import { useEffect, useRef } from 'react'
-import { heroBeats } from '../data/content'
+import { scrub } from '../data/content'
+import { useContent } from '../lib/i18n'
 import { prefersReducedMotion, filmScroll } from '../lib/smoothScroll'
 
-const FRAME_COUNT = 460
-const framePath = (i) => `/frames/frame-${String(i + 1).padStart(4, '0')}.webp`
+const FRAME_COUNT = scrub.frameCount
+const framePath = (i) => `/frames/frame-${String(i + 1).padStart(4, '0')}.${scrub.ext || 'webp'}`
 
-// smoothstep in [a,b]
 const step = (x, a, b) => {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)))
   return t * t * (3 - 2 * t)
 }
-// each beat: [fadeInStart, fullFrom, fullTo, fadeOutEnd] as fractions of scroll.
-// Aligned to the 4 chapters of the master film (assemble / detail / boutique / command).
+
+// Caption windows aligned to the 4 chapters of the master film.
 const WINDOWS = [
   [-0.1, -0.05, 0.145, 0.195],
   [0.225, 0.27, 0.42, 0.455],
@@ -20,6 +20,8 @@ const WINDOWS = [
 ]
 
 export default function ScrubHero() {
+  const c = useContent()
+  const heroBeats = c.heroBeats
   const secRef = useRef(null)
   const canvasRef = useRef(null)
   const beatsRef = useRef(null)
@@ -37,9 +39,6 @@ export default function ScrubHero() {
       const cw = canvas.width
       const ch = canvas.height
       const ir = img.width / img.height
-      // Always show the FULL height of the frame (no vertical crop → the head,
-      // collar and crown are never cut off). On very wide screens this letterboxes
-      // the sides, which the veil's edge-darkening already blends into.
       const h = ch
       const w = ch * ir
       const x = (cw - w) / 2
@@ -74,12 +73,10 @@ export default function ScrubHero() {
       const els = beatsRef.current?.children
       if (!els) return
       for (let i = 0; i < els.length; i++) {
-        const [a, b, c, d] = WINDOWS[i]
-        const op = Math.min(step(p, a, b), 1 - step(p, c, d))
+        const [a, b, cc, d] = WINDOWS[i]
+        const op = Math.min(step(p, a, b), 1 - step(p, cc, d))
         els[i].style.opacity = op.toFixed(3)
         els[i].style.transform = `translateY(${((1 - op) * 24).toFixed(1)}px)`
-        // Only the visible beat should be clickable — otherwise the invisible
-        // top-stacked beats swallow clicks meant for the active one.
         els[i].style.pointerEvents = op > 0.4 ? 'auto' : 'none'
       }
     }
@@ -129,12 +126,12 @@ export default function ScrubHero() {
   const playFilm = () => {
     const sec = secRef.current
     if (!sec) return
-    const target = sec.offsetTop + (sec.offsetHeight - window.innerHeight)
-    filmScroll(target, 8)
+    const targetY = sec.offsetTop + (sec.offsetHeight - window.innerHeight)
+    filmScroll(targetY, 8)
   }
 
   return (
-    <section className="scrub" ref={secRef} id="top">
+    <section className="scrub" ref={secRef} id="top" style={{ height: `${scrub.heightVh || 760}vh` }}>
       <div className="scrub__sticky">
         <canvas className="scrub__canvas" ref={canvasRef} />
         <div className="scrub__veil" />
@@ -147,17 +144,17 @@ export default function ScrubHero() {
                 <p className="scrub__p">{b.p}</p>
                 {i === 0 && (
                   <button type="button" className="btn btn--ghost scrub__play" onClick={playFilm}>
-                    <span className="scrub__playicon">▶</span> Watch the film
+                    <span className="scrub__playicon">▶</span> {c.ui.watchFilm}
                   </button>
                 )}
                 {b.cta && (
-                  <a className="btn btn--gold" href="#order">Order on WhatsApp</a>
+                  <a className="btn btn--gold" href="#order">{c.ui.orderOnWhatsApp}</a>
                 )}
               </div>
             </div>
           ))}
         </div>
-        <div className="scrub__cue">Scroll</div>
+        <div className="scrub__cue">{c.ui.scroll}</div>
       </div>
     </section>
   )

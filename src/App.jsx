@@ -1,4 +1,5 @@
 import { useSmoothScroll } from './lib/smoothScroll'
+import { LanguageProvider } from './lib/i18n'
 import Nav from './components/Nav'
 import ScrubHero from './components/ScrubHero'
 import Product from './components/Product'
@@ -9,7 +10,7 @@ import Footer from './components/Footer'
 export default function App() {
   useSmoothScroll()
   return (
-    <>
+    <LanguageProvider>
       <Nav />
       <main>
         <ScrubHero />
@@ -18,6 +19,6 @@ export default function App() {
         <Order />
       </main>
       <Footer />
-    </>
+    </LanguageProvider>
   )
 }

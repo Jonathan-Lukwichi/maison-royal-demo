@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { brand } from '../data/content'
+import { useI18n } from '../lib/i18n'
 
 const WaIcon = () => (
   <svg className="btn__wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -8,6 +8,7 @@ const WaIcon = () => (
 )
 
 export default function Nav() {
+  const { lang, setLang, c } = useI18n()
   const [solid, setSolid] = useState(false)
   useEffect(() => {
     const onScroll = () => setSolid(window.scrollY > 40)
@@ -17,13 +18,20 @@ export default function Nav() {
   }, [])
   return (
     <nav className={`nav ${solid ? 'nav--solid' : ''}`}>
-      <a className="nav__brand" href="#top" aria-label={brand.name}>
-        <span className="nav__mono">{brand.monogram}</span>
-        <span className="nav__word">{brand.name}</span>
+      <a className="nav__brand" href="#top" aria-label={c.brand.name}>
+        <span className="nav__mono">{c.brand.monogram}</span>
+        <span className="nav__word">{c.brand.name}</span>
       </a>
-      <a className="btn btn--gold nav__cta" href="#order">
-        <WaIcon /> Order
-      </a>
+      <div className="nav__right">
+        <div className="nav__lang" role="group" aria-label="Language">
+          <button className={lang === 'en' ? 'is-on' : ''} onClick={() => setLang('en')} aria-pressed={lang === 'en'}>EN</button>
+          <span className="nav__lang-sep">/</span>
+          <button className={lang === 'fr' ? 'is-on' : ''} onClick={() => setLang('fr')} aria-pressed={lang === 'fr'}>FR</button>
+        </div>
+        <a className="btn btn--gold nav__cta" href="#order">
+          <WaIcon /> {c.ui.order}
+        </a>
+      </div>
     </nav>
   )
 }

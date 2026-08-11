@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useReveal } from '../lib/useReveal'
-import { brand, product, order } from '../data/content'
+import { useContent } from '../lib/i18n'
 
 const WaIcon = () => (
   <svg className="btn__wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -10,16 +10,19 @@ const WaIcon = () => (
 
 export default function Order() {
   useReveal()
+  const c = useContent()
+  const { brand, product, order, ui } = c
   const [size, setSize] = useState('')
   const [qty, setQty] = useState(1)
 
   const waLink = () => {
+    const w = ui.wa
     const lines = [
-      `Hello ${brand.name} 👑`,
-      `I'd like to order ${product.name} — ${product.sub}.`,
-      size ? `Size: EU ${size}` : 'Size: to be confirmed',
-      `Quantity: ${qty}`,
-      `Please confirm fit, price and delivery.`,
+      `${w.hello} ${brand.name} 👑`,
+      `${w.want} ${product.name} — ${product.sub}.`,
+      size ? `${w.size}: ${size}` : `${w.size}: ${w.sizeTBD}`,
+      `${w.qty}: ${qty}`,
+      w.confirm,
     ]
     return `https://wa.me/${brand.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`
   }
@@ -35,7 +38,7 @@ export default function Order() {
           </div>
 
           <div className="order__row">
-            <span className="order__label">Select your size · EU</span>
+            <span className="order__label">{product.sizeLabel}</span>
             <div className="sizes">
               {product.sizes.map((s) => (
                 <button
@@ -52,20 +55,21 @@ export default function Order() {
           </div>
 
           <div className="order__row">
-            <span className="order__label">Quantity</span>
+            <span className="order__label">{ui.quantity}</span>
             <div className="qty">
-              <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Decrease">–</button>
+              <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="-">–</button>
               <span>{qty}</span>
-              <button type="button" onClick={() => setQty((q) => Math.min(20, q + 1))} aria-label="Increase">+</button>
+              <button type="button" onClick={() => setQty((q) => Math.min(20, q + 1))} aria-label="+">+</button>
             </div>
           </div>
 
           <a className="btn btn--gold order__submit" href={waLink()} target="_blank" rel="noopener noreferrer">
-            <WaIcon /> {size ? `Order size ${size} on WhatsApp` : 'Order on WhatsApp'}
+            <WaIcon /> {size ? ui.orderSize(size) : ui.orderOnWhatsApp}
           </a>
           <p className="order__note">{order.note}</p>
           <p className="order__mini">
-            Prefer email? <a href={`mailto:${brand.email}?subject=${encodeURIComponent(`Order — ${product.name}`)}`}>{brand.email}</a>
+            {ui.preferEmail}{' '}
+            <a href={`mailto:${brand.email}?subject=${encodeURIComponent(`${ui.emailSubject} — ${product.name}`)}`}>{brand.email}</a>
           </p>
         </div>
       </div>
