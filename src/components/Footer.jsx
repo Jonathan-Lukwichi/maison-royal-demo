@@ -22,6 +22,11 @@ export default function Footer() {
             <a href={`mailto:${brand.email}`}>{brand.email}</a>
           </nav>
         </div>
+        <div className="footer__credit">
+          <span className="footer__crown">♛</span>
+          <span><b>Made by LWC Group Marketing</b> — Your partner in marketing design</span>
+        </div>
+
         <div className="footer__legal">
           <span>© {2026} {brand.name}. {ui.madeToOrder}.</span>
           <span>{brand.tagline}</span>

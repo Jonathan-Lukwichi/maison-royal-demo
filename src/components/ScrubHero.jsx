@@ -127,7 +127,7 @@ export default function ScrubHero() {
     const sec = secRef.current
     if (!sec) return
     const targetY = sec.offsetTop + (sec.offsetHeight - window.innerHeight)
-    filmScroll(targetY, 8)
+    filmScroll(targetY, 27)
   }
 
   return (
